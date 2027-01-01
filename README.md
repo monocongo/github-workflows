@@ -18,7 +18,7 @@ name: strip-attribution
 on:
   # Not pull_request_target: GitHub blocks that in public repositories by default.
   pull_request:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, synchronize]
   issues:
     types: [opened, edited, reopened]
   issue_comment:
@@ -43,8 +43,9 @@ repository needs to review each change.
 
 It does not edit the description, reviews or review comments of a pull request from a
 fork, because GitHub gives those events a read-only token. GitHub also does not run it
-on a pull request with merge conflicts, or on one whose branch started before the
-repository had this file. The original text stays in each post's edit history.
+on a pull request whose branch started before the repository had this file, or while a
+pull request has merge conflicts. The push that resolves the conflicts retries it, through
+`synchronize`. The original text stays in each post's edit history.
 
 ## Tests
 

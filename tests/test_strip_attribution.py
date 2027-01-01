@@ -82,7 +82,7 @@ class AttributionAction(StubCase):
         self.assertIn("\n  workflow_call:\n", workflow)
         caller = README.read_text(encoding="utf-8").split("```yaml\n", 1)[1].split("```", 1)[0]
         for event, types in (
-            ("pull_request", "opened, edited, reopened"), ("issues", "opened, edited, reopened"),
+            ("pull_request", "opened, edited, reopened, synchronize"), ("issues", "opened, edited, reopened"),
             ("issue_comment", "created, edited"), ("pull_request_review", "submitted, edited"),
             ("pull_request_review_comment", "created, edited")):
             self.assertIn(f"\n  {event}:\n    types: [{types}]\n", caller)
