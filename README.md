@@ -16,8 +16,8 @@ of a repository:
 name: strip-attribution
 
 on:
-  # pull_request_target gets a write token. Safe here: no PR code is checked out.
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks that in public repositories by default.
+  pull_request:
     types: [opened, edited, reopened]
   issues:
     types: [opened, edited, reopened]
@@ -41,9 +41,10 @@ jobs:
 issues and pull requests. Keep `main` protected, and pin a commit SHA instead where a
 repository needs to review each change.
 
-Reviews and review comments on a pull request from a fork stay as they are, because
-GitHub gives those events a read-only token. The original text also stays in each post's
-edit history.
+It does not edit the description, reviews or review comments of a pull request from a
+fork, because GitHub gives those events a read-only token. GitHub also does not run it
+on a pull request with merge conflicts, or on one whose branch started before the
+repository had this file. The original text stays in each post's edit history.
 
 ## Tests
 
