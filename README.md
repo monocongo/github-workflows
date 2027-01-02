@@ -42,10 +42,10 @@ issues and pull requests. Keep `main` protected, and pin a commit SHA instead wh
 repository needs to review each change.
 
 It does not edit the description, reviews or review comments of a pull request from a
-fork, because GitHub gives those events a read-only token. GitHub also does not run it
-on a pull request whose branch started before the repository had this file, or while a
-pull request has merge conflicts. The push that resolves the conflicts retries it, through
-`synchronize`. The original text stays in each post's edit history.
+fork, because GitHub gives those events a read-only token. GitHub also does not start
+`pull_request` runs while a pull request has merge conflicts. A push to its branch that
+resolves them starts one, through `synchronize`, which cleans only the description. The
+original text stays in each post's edit history.
 
 ## Tests
 
