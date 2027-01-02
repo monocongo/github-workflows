@@ -77,6 +77,7 @@ class AttributionAction(StubCase):
                 # GitHub rejects an empty comment or review, but not an empty description.
                 empty = (target, "") if kind in ("pull_request", "issues") else ("", None)
                 self.assertEqual(self.strip(kind, event, FOOTER), empty)
+                self.assertEqual(self.strip(kind, event, MARKER), empty)
 
     def test_new_and_edited_posts_start_a_job_that_can_write(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -134,6 +135,7 @@ class AttributionAction(StubCase):
             f"{HEADER.splitlines()[1]}\n\nText".replace("claude.ai", "claude.com"): "Text",
             f"Text\n\n{FOOTER}".replace("claude.ai", "claude.com"): "Text",
             f"{MARKER}\nText": "Text",
+            f"\n{MARKER} \n\n{HEADER.splitlines()[1]}\n\nText": "Text",
             f"{MARKER}\r\n\r\n## Summary\r\n\r\nText": "## Summary\n\nText",
             f"{MARKER}\n\nText\n\n---\n{FOOTER}": "Text",
             f"{MARKER}\n<!-- bot -->\nText": "<!-- bot -->\nText",
@@ -165,7 +167,7 @@ class AttributionAction(StubCase):
             f"{MARKER} Text <!-- bot -->\nText",
             HEADER.splitlines()[1] + " Keep _this [project thread](https://claude.ai/other)_\nText",
             f"```\n{MARKER}\n```",
-            MARKER,
+            "<!-- bot -->\nText",
         ):
             with self.subTest(body=body):
                 event = {"comment": {"id": 9, "body": body}}
