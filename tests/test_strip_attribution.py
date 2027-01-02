@@ -163,6 +163,7 @@ class AttributionAction(StubCase):
             "_Requested by **Someone** in a meeting_\n\nText",
             f"Text\n\n{MARKER}\nText",
             f"{MARKER} Text <!-- bot -->\nText",
+            HEADER.splitlines()[1] + " Keep _this [project thread](https://claude.ai/other)_\nText",
             f"```\n{MARKER}\n```",
             MARKER,
         ):
